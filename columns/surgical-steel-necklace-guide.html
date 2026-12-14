@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<!-- GA4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-P3XDQHJBQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  var gaConfig = {};
+  try {
+    if (location.search.indexOf('internal=1') !== -1) localStorage.setItem('aliba_internal', '1');
+    if (location.search.indexOf('internal=0') !== -1) localStorage.removeItem('aliba_internal');
+    if (localStorage.getItem('aliba_internal') === '1') gaConfig.traffic_type = 'internal';
+  } catch (e) {}
+  gtag('config', 'G-P3XDQHJBQQ', gaConfig);
+  if (location.search.indexOf('internal=') !== -1) {
+    window.addEventListener('DOMContentLoaded', function () {
+      var box = document.createElement('div');
+      box.setAttribute('role', 'status');
+      box.style.cssText = 'position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999;padding:10px 16px;border-radius:8px;background:#222;color:#fff;font-size:14px;';
+      box.textContent = gaConfig.traffic_type === 'internal'
+        ? 'この端末は、アクセス数の集計から除外されます'
+        : '除外を解除しました。この端末のアクセスは集計に入ります';
+      document.body.appendChild(box);
+      setTimeout(function () { box.remove(); }, 8000);
+    });
+  }
+</script>
+<!-- amazon_click: Amazon リンクのクリック計測 -->
+<script>
+(function () {
+  var SITE = 'jewelry';
+  var HOST = /(^|\.)amazon\.co\.jp$|^amzn\.(to|asia)$|^a\.co$/i;
+  function clean(s) { return (s || '').replace(/\s+/g, ' ').trim().slice(0, 100); }
+  function asinOf(u) {
+    var m = u.pathname.match(/\/(?:dp|gp\/product|gp\/aw\/d|o\/ASIN|exec\/obidos\/ASIN)\/([A-Z0-9]{10})/i);
+    if (m) return m[1].toUpperCase();
+    var q = u.search.match(/[?&]asin=([A-Z0-9]{10})/i);
+    if (q) return q[1].toUpperCase();
+    return /\/stores\//.test(u.pathname) ? 'store' : '';
+  }
+  function nameOf(a) {
+    var sel = '[class*="name"],[class*="title"],h2,h3,h4';
+    var el = a.querySelector(sel), img = a.querySelector('img[alt]');
+    var t = clean(el && el.textContent) || clean(img && img.alt);
+    if (!t) {
+      var box = a.closest('article,li,[class*="card"],[class*="item"],[class*="product"]');
+      if (box) {
+        var bi = box.querySelector('img[alt]'), be = box.querySelector(sel);
+        t = clean(bi && bi.alt) || clean(be && be.textContent);
+      }
+    }
+    return t || clean(a.getAttribute('aria-label')) || clean(a.textContent);
+  }
+  function onClick(e) {
+    if (e.type === 'auxclick' && e.button !== 1) return;
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    var u;
+    try { u = new URL(a.href, location.href); } catch (x) { return; }
+    if (!HOST.test(u.hostname) || typeof gtag !== 'function') return;
+    gtag('event', 'amazon_click', {
+      asin: asinOf(u),
+      product_name: nameOf(a),
+      site: SITE,
+      page_path: location.pathname,
+      link_url: (u.origin + u.pathname).slice(0, 100),
+      transport_type: 'beacon'
+    });
+  }
+  document.addEventListener('click', onClick, true);
+  document.addEventListener('auxclick', onClick, true);
+})();
+</script>
+<!-- /GA4 -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="theme-color" content="#C2A578">
+<title>サージカルステンレスのネックレスの選び方｜チェーン・長さ・色・金具 | aliba（アリバ）ジュエリーコラム</title>
+<meta name="description" content="サージカルステンレスのネックレスは、チェーン・長さ・色・金具の順に見ると選びやすくなります。チェーンの太さと輪の形、長さの考え方、メッキや留め具の素材の見方を、aliba（アリバ）がまとめました。">
+<link rel="canonical" href="https://www.aliba.online/jewelry/columns/surgical-steel-necklace-guide.html">
+
+<!-- Favicon -->
+<link rel="icon" type="image/svg+xml" href="../favicon.svg?v=2">
+<link rel="icon" type="image/webp" href="../logo.webp?v=2">
+<link rel="apple-touch-icon" href="../logo.webp?v=2">
+
+<!-- OGP (Open Graph Protocol) -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="aliba jewelry">
+<meta property="og:title" content="サージカルステンレスのネックレスの選び方｜チェーン・長さ・色・金具 | aliba（アリバ）ジュエリーコラム">
+<meta property="og:description" content="サージカルステンレスのネックレスは、チェーン・長さ・色・金具の順に見ると選びやすくなります。チェーンの太さと輪の形、長さの考え方、メッキや留め具の素材の見方を、aliba（アリバ）がまとめました。">
+<meta property="og:url" content="https://www.aliba.online/jewelry/columns/surgical-steel-necklace-guide.html">
+<meta property="og:image" content="https://m.media-amazon.com/images/I/71yOa991GsL._AC_SL1500_.jpg">
+<meta property="og:image:alt" content="aliba（アリバ）のサージカルステンレスのペアネックレス。チェーンは楕円の輪が1つおきに向きを変えてつながっている">
+<meta property="article:published_time" content="2026-12-14">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="サージカルステンレスのネックレスの選び方｜チェーン・長さ・色・金具 | aliba（アリバ）ジュエリーコラム">
+<meta name="twitter:description" content="サージカルステンレスのネックレスは、チェーン・長さ・色・金具の順に見ると選びやすくなります。チェーンの太さと輪の形、長さの考え方、メッキや留め具の素材の見方を、aliba（アリバ）がまとめました。">
+<meta name="twitter:image" content="https://m.media-amazon.com/images/I/71yOa991GsL._AC_SL1500_.jpg">
+
+<!-- Structured Data - Article -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "@id": "https://www.aliba.online/jewelry/columns/surgical-steel-necklace-guide.html#article",
+  "headline": "サージカルステンレスのネックレスの選び方｜チェーン・長さ・色・金具",
+  "description": "サージカルステンレスのネックレスは、チェーン・長さ・色・金具の順に見ると選びやすくなります。チェーンの太さと輪の形、長さの考え方、メッキや留め具の素材の見方を、aliba（アリバ）がまとめました。",
+  "datePublished": "2026-12-14",
+  "dateModified": "2026-12-14",
+  "inLanguage": "ja",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.aliba.online/jewelry/columns/surgical-steel-necklace-guide.html"
+  },
+  "image": "https://m.media-amazon.com/images/I/71yOa991GsL._AC_SL1500_.jpg",
+  "author": {
+    "@type": "Organization",
+    "name": "aliba",
+    "url": "https://www.aliba.online/jewelry/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "aliba",
+    "legalName": "合同会社aliba",
+    "url": "https://www.aliba.online/jewelry/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.aliba.online/jewelry/logo.webp"
+    }
+  }
+}
+</script>
+
+<!-- Structured Data - BreadcrumbList -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "aliba ジュエリー公式",
+      "item": "https://www.aliba.online/jewelry/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "コラム",
+      "item": "https://www.aliba.online/jewelry/columns/index.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "サージカルステンレスのネックレスの選び方｜チェーン・長さ・色・金具",
+      "item": "https://www.aliba.online/jewelry/columns/surgical-steel-necklace-guide.html"
+    }
+  ]
+}
+</script>
+
+<!-- Structured Data - FAQPage -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://www.aliba.online/jewelry/columns/surgical-steel-necklace-guide.html#faq",
+  "inLanguage": "ja",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "サージカルステンレスのネックレスは、どんな人に向いていますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "さびにくい金属のネックレスを探している方の候補になります。水や汗に強いのは素材の一般的な特徴で、加工や金具を含めた扱いは商品ごとに違います。肌に合うかどうかには個人差があり、違和感が出たときは使うのを控えてください。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "ネックレスの長さは、どう決めればいいですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "飾りを見せたい位置で決めます。商品ページでは、長さの数字と、アジャスターで調節できる範囲を見てください。留め具やアジャスターが数字に入っているか分からなければ、販売元に確認しましょう。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "「メッキ」と書かれたネックレスは、何を確かめればいいですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "どんな加工か、土台は何の素材か、ぬれてよいかの3つです。商品説明に無ければ、買う前に販売元へ聞いてください。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "留め具やアジャスターの素材も確かめたほうがいいですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい。どちらも肌に触れることがあり、チェーンとは別の金属の場合があります。商品説明に素材名が見当たらないときは、買う前に販売元へ確認してください。"
+      }
+    }
+  ]
+}
+</script>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500;600&amp;family=Noto+Sans+JP:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg-light: #F8F5F2;
+    --bg-white: #ffffff;
+    --bg-section: #F9F9F9;
+    --fg-primary: #333333;
+    --fg-secondary: #4A4A4A;
+    --acc-gold: #C2A578;
+    --acc-gold-hover: #D4B689;
+    --line: #E6DFD6;
+    --border-light: #e5e5e5;
+    --font-serif: 'Noto Serif JP', serif;
+    --font-sans: 'Noto Sans JP', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 16px;
+}
+
+body {
+    font-family: var(--font-sans);
+    line-height: 1.75;
+    letter-spacing: 0.01em;
+    background: var(--bg-white);
+    color: var(--fg-primary);
+}
+
+.container {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Header */
+.site-header {
+    background: var(--bg-white);
+    border-bottom: 1px solid var(--line);
+}
+
+.site-header-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 18px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.site-header-logo {
+    font-family: var(--font-serif);
+    font-size: 26px;
+    font-weight: 300;
+    letter-spacing: 0.08em;
+    color: var(--fg-primary);
+    text-decoration: none;
+}
+
+.site-header-back {
+    font-size: 13px;
+    color: var(--acc-gold);
+    text-decoration: none;
+    border: 1px solid var(--acc-gold);
+    border-radius: 999px;
+    padding: 7px 18px;
+    transition: background 0.3s ease, color 0.3s ease;
+    white-space: nowrap;
+}
+
+.site-header-back:hover {
+    background: var(--acc-gold);
+    color: #fff;
+}
+
+/* Hero */
+.page-hero {
+    background: linear-gradient(135deg, #FAF8F6 0%, #F5F2EE 100%);
+    border-bottom: 1px solid var(--line);
+    text-align: center;
+    padding: 56px 20px 48px;
+}
+
+.hero-label {
+    font-size: 12px;
+    letter-spacing: 0.25em;
+    color: var(--acc-gold);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+}
+
+.page-title {
+    font-family: var(--font-serif);
+    font-size: 30px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    line-height: 1.5;
+    color: var(--fg-primary);
+    margin-bottom: 14px;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.article-date {
+    font-size: 13px;
+    color: var(--fg-secondary);
+}
+
+/* Article body */
+.article-wrap {
+    padding: 56px 0 40px;
+}
+
+.article-body {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.article-body section {
+    margin-bottom: 50px;
+}
+
+.article-body h2 {
+    font-family: var(--font-serif);
+    font-size: 24px;
+    font-weight: 500;
+    margin-bottom: 20px;
+    color: var(--fg-primary);
+    border-left: 4px solid var(--acc-gold);
+    padding-left: 16px;
+    line-height: 1.5;
+}
+
+.article-body h3 {
+    font-size: 20px;
+    font-weight: 600;
+    margin: 30px 0 16px;
+    color: var(--fg-primary);
+    line-height: 1.5;
+}
+
+.article-body h4 {
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: var(--acc-gold);
+}
+
+.article-body p {
+    line-height: 1.9;
+    color: var(--fg-secondary);
+    margin-bottom: 16px;
+}
+
+.article-body ul,
+.article-body ol {
+    padding-left: 24px;
+    line-height: 2;
+    color: var(--fg-secondary);
+    margin-bottom: 16px;
+}
+
+.article-body .box {
+    background: var(--bg-section);
+    padding: 24px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.article-body .box p:last-child,
+.article-body .box ul:last-child,
+.article-body .box ol:last-child {
+    margin-bottom: 0;
+}
+
+.article-body .box-highlight {
+    background: linear-gradient(135deg, #FAF8F6 0%, #F5F2EE 100%);
+    padding: 32px;
+    border-radius: 8px;
+    margin-bottom: 24px;
+}
+
+/* Comparison table (article-scoped) */
+.cmp-table-wrap {
+    overflow-x: auto;
+    margin-bottom: 20px;
+}
+
+.cmp-table {
+    width: 100%;
+    min-width: 640px;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.cmp-table th,
+.cmp-table td {
+    border: 1px solid var(--line);
+    padding: 12px 14px;
+    text-align: left;
+    vertical-align: top;
+    line-height: 1.7;
+    color: var(--fg-secondary);
+}
+
+.cmp-table thead th {
+    background: var(--acc-gold);
+    color: #fff;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.cmp-table tbody th {
+    background: var(--bg-section);
+    color: var(--fg-primary);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.cmp-table tbody tr:nth-child(even) td {
+    background: #FCFBFA;
+}
+
+.article-note {
+    font-size: 12.5px;
+    color: #8A8378;
+    line-height: 1.8;
+}
+
+.inline-link {
+    color: var(--acc-gold);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.inline-link:hover {
+    color: var(--acc-gold-hover);
+}
+
+/* CTA */
+.article-cta {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 40px 20px 88px;
+    text-align: center;
+}
+
+.article-cta-lead {
+    font-size: 15px;
+    color: var(--fg-secondary);
+    margin-bottom: 24px;
+}
+
+.btn-primary {
+    display: inline-block;
+    padding: 14px 44px;
+    background: var(--acc-gold);
+    color: #fff;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    transition: background 0.3s ease;
+}
+
+.btn-primary:hover {
+    background: var(--acc-gold-hover);
+}
+
+.article-cta-back {
+    display: block;
+    margin-top: 28px;
+    font-size: 14px;
+    color: var(--acc-gold);
+    text-decoration: none;
+}
+
+.article-cta-back:hover {
+    color: var(--acc-gold-hover);
+}
+
+/* Footer */
+.footer {
+    background: #0E0E10;
+    color: rgba(255, 255, 255, 0.85);
+    padding: 40px 20px 30px;
+    text-align: center;
+}
+
+.footer-logo {
+    font-family: var(--font-serif);
+    font-size: 24px;
+    font-weight: 300;
+    color: var(--acc-gold);
+    margin-bottom: 20px;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+}
+
+.footer-links a {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    transition: color 0.3s ease;
+    font-size: 14px;
+}
+
+.footer-links a:hover {
+    color: var(--acc-gold);
+}
+
+.footer-copyright {
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    .page-hero {
+        padding: 44px 20px 38px;
+    }
+
+    .page-title {
+        font-size: 23px;
+    }
+
+    .article-wrap {
+        padding: 40px 0 24px;
+    }
+}
+
+/* 文字として読む金色は濃くする（白地との明暗差 約6:1。飾りの線は元の金色のまま） */
+:root {
+    --acc-gold-text: #7A5F2E;
+    --acc-gold-text-hover: #6E5428;
+}
+
+.hero-label,
+.site-header-back,
+.inline-link,
+.article-cta-back,
+.article-body h4 {
+    color: var(--acc-gold-text);
+}
+
+.site-header-back {
+    border-color: var(--acc-gold-text);
+}
+
+.site-header-back:hover {
+    background: var(--acc-gold-text);
+    color: #fff;
+}
+
+.inline-link:hover,
+.article-cta-back:hover {
+    color: var(--acc-gold-text-hover);
+}
+
+.btn-primary {
+    background: var(--acc-gold-text);
+}
+
+.btn-primary:hover {
+    background: var(--acc-gold-text-hover);
+}
+
+.cmp-table thead th {
+    background: var(--acc-gold-text);
+}
+
+/* この記事の表は列が少ないので、スマホで横にはみ出さないようにする */
+.cmp-table {
+    min-width: 0;
+}
+
+.cmp-table tbody th {
+    white-space: normal;
+}
+
+.article-note {
+    font-size: 14px;
+    color: #5F5A52;
+}
+
+.article-body h3.faq-q {
+    font-size: 17px;
+    margin: 24px 0 10px;
+}
+
+.article-figure {
+    margin: 0 0 32px;
+}
+
+.article-figure img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    display: block;
+}
+
+.article-figure figcaption {
+    font-size: 13px;
+    color: #5F5A52;
+    margin-top: 6px;
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-header-logo" href="../index.html">aliba</a>
+    <a class="site-header-back" href="../index.html">ジュエリーTOPへ戻る</a>
+  </div>
+</header>
+
+<main>
+  <div class="page-hero">
+    <p class="hero-label">aliba Column</p>
+    <h1 class="page-title" style="word-break:auto-phrase;text-wrap:balance;">サージカルステンレスのネックレスの選び方｜チェーン・長さ・色・金具</h1>
+    <p class="article-date"><time datetime="2026-12-14">2026年12月14日</time></p>
+  </div>
+
+  <div class="article-wrap">
+    <div class="container">
+      <article class="article-body">
+<section>
+  <div class="box-highlight">
+    <p style="margin-bottom:0;">サージカルステンレスのネックレスは、チェーン・長さ・色・金具の4つを順に見ると選びやすくなります。商品を見比べる前に、よく着る服と、飾りを見せたい位置を思い浮かべておきましょう。</p>
+  </div>
+  <ul>
+    <li><strong>チェーン</strong>：太さと、輪の形で首元の印象が変わる</li>
+    <li><strong>長さ</strong>：飾り（ペンダントトップ）を見せたい位置から決める。飾りが無いなら、チェーンのいちばん低い所で考える</li>
+    <li><strong>色</strong>：シルバー系かゴールド系か。表面の加工があれば、その種類も見る</li>
+    <li><strong>金具</strong>：留め具と、長さを調節する短い鎖（アジャスター）の素材名を確かめる</li>
+  </ul>
+  <p>サージカルステンレスは、一般に水や汗に強く、さびにくい金属とされています。これは素材の特徴です。表面の加工や金具が違えば扱いも変わるので、ぬれてよいかどうかは商品ごとの注意書きで確かめます。</p>
+</section>
+
+<section>
+  <h2>チェーンは「太さ」と「輪の形」で印象が変わる</h2>
+  <h3>細いチェーンと太いチェーン</h3>
+  <p>細いチェーンは、首元で目立ちにくく、飾りが主役になります。ほかのネックレスと重ねて着けたいときにも合わせやすい太さです。</p>
+  <p>太いチェーンは、チェーンそのものが目立ちます。シンプルな服に合わせると、首元のアクセントになります。</p>
+  <p>飾りが付いたネックレスは、商品写真で飾りとチェーンのつり合いを見ておきましょう。大きな飾りに細いチェーンを合わせると、飾りだけが目立って見えることがあります。</p>
+
+  <h3>輪の形を写真で見分ける</h3>
+  <p>チェーンは、小さな輪がつながってできています。商品写真を拡大して、次の4つを見比べてください。</p>
+  <ul>
+    <li><strong>輪の形</strong>：丸いか、楕円か、角ばっているか</li>
+    <li><strong>つながり方</strong>：となり合う輪の向きがどう変わるか</li>
+    <li><strong>輪の内側</strong>：向こう側が見えるほど空いているか</li>
+    <li><strong>輪と輪の間</strong>：離れて見えるか、詰まって見えるか</li>
+  </ul>
+  <figure style="margin:24px 0;text-align:center;">
+    <img src="https://m.media-amazon.com/images/I/71yOa991GsL._AC_SL1500_.jpg" alt="aliba（アリバ）のサージカルステンレスのペアネックレス。チェーンは楕円の輪が1つおきに向きを変えてつながり、輪の中のすき間が見える" width="1500" height="1500" loading="lazy" decoding="async" style="width:100%;max-width:420px;height:auto;border-radius:8px;">
+    <figcaption style="font-size:0.85rem;color:#666;margin-top:8px;">aliba（アリバ）のサージカルステンレスのペアネックレス。楕円の輪が1つおきに向きを変えてつながり、輪の中のすき間が見えます。</figcaption>
+  </figure>
+  <p>写真は一例です。輪の内側が空いたチェーンは、輪の1つ1つが目に入ります。輪が詰まったチェーンは、1本の線のように見えます。飾りを引き立てたいのか、チェーンも見せたいのかを考えて選びましょう。</p>
+</section>
+
+<section>
+  <h2>長さは「飾りを見せたい位置」から決める</h2>
+  <p>首元の開きが小さい服の上に飾りを出したいなら、鎖骨のあたりに飾りが来る長さが合わせやすいでしょう。首元の開きが大きい服なら、少し下がった位置も選べます。</p>
+  <p>商品ページでは、ネックレスの長さと、アジャスターで調節できる範囲を見ます。数字に留め具やアジャスターが入っているかどうかは商品ごとに違います。書かれていなければ、買う前に販売元へ確認してください。</p>
+  <p>手持ちのネックレスで長さを測る手順は「<a class="inline-link" href="pair-necklace-guide.html">ペアネックレスの選び方</a>」に、男性向けの長さは「<a class="inline-link" href="mens-necklace-guide.html">メンズネックレスの選び方</a>」にまとめています。</p>
+</section>
+
+<section>
+  <h2>色と表面の加工を確かめる</h2>
+  <p>シルバー系かゴールド系かで迷ったら、手持ちのピアスや時計の色にそろえると、全体がまとまりやすくなります。</p>
+  <p>次に、商品名と商品説明で、表面の加工が書かれている所を探します。</p>
+  <ul>
+    <li><strong>「メッキ」「コーティング」と書かれている</strong>：表面を加工した商品です。どんな加工か、土台は何の素材かを、商品説明で探します。</li>
+    <li><strong>「ゴールドカラー」のように色だけが書かれている</strong>：色の付け方までは分かりません。販売元に確認してください。</li>
+  </ul>
+  <p>加工や石がある商品は、お手入れのしかたも商品ごとに違います。加工のないサージカルステンレスの手入れは「<a class="inline-link" href="surgical-steel-care.html">サージカルステンレスジュエリーのお手入れ方法</a>」で紹介しています。</p>
+</section>
+
+<section>
+  <h2>肌に触れる金具の素材も確かめる</h2>
+  <p>ネックレスは、着け方によって留め具やアジャスターも肌に触れます。チェーンがサージカルステンレスでも、金具が同じ金属とは限りません。</p>
+  <ul>
+    <li><strong>留め具</strong>：素材の名前が書かれているか。開け閉めしやすい形か</li>
+    <li><strong>アジャスター</strong>：素材名が書かれているか。何センチから何センチまで調節できるか</li>
+    <li><strong>飾りの金具</strong>：チェーンを通す輪や、石を支える部分の素材が書かれているか</li>
+  </ul>
+  <p>素材名が見当たらない部品は、買う前に販売元へ確認してください。</p>
+  <p>肌に合うかどうかには個人差があります。金属アレルギーが気になる方は、「<a class="inline-link" href="metal-allergy-materials.html">金属アレルギーと素材の記事</a>」で素材ごとの特徴を比べてから選んでください。</p>
+</section>
+
+<section>
+  <h2>買う前の確認表</h2>
+  <div class="cmp-table-wrap">
+    <table class="cmp-table">
+      <thead>
+        <tr>
+          <th>項目</th>
+          <th>商品ページで探すもの</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>チェーン</th>
+          <td>太さ、輪の形、飾りとのつり合い</td>
+        </tr>
+        <tr>
+          <th>長さ</th>
+          <td>ネックレスの長さと、調節できる範囲</td>
+        </tr>
+        <tr>
+          <th>色</th>
+          <td>メッキ・コーティングの有無と、土台の素材名</td>
+        </tr>
+        <tr>
+          <th>金具</th>
+          <td>留め具・アジャスター・飾りの金具の素材名</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>aliba（アリバ）のペアアイテムとメンズネックレスの一覧には、サージカルステンレスのネックレスがあります。メンズネックレスの一覧には、タングステンのネックレスもあります。この2つの一覧の商品カードを押すと、Amazon の商品ページが開きます。</p>
+  <p><a class="inline-link" href="../index.html#pair-necklaces-page">ペアアイテムの一覧を見る</a>／<a class="inline-link" href="../index.html#mens-necklaces-page">メンズネックレスの一覧を見る</a></p>
+</section>
+
+<section>
+  <h2>よくある質問</h2>
+
+  <h3 class="faq-q">Q. サージカルステンレスのネックレスは、どんな人に向いていますか？</h3>
+  <p>さびにくい金属のネックレスを探している方の候補になります。水や汗に強いのは素材の一般的な特徴で、加工や金具を含めた扱いは商品ごとに違います。肌に合うかどうかには個人差があり、違和感が出たときは使うのを控えてください。</p>
+
+  <h3 class="faq-q">Q. ネックレスの長さは、どう決めればいいですか？</h3>
+  <p>飾りを見せたい位置で決めます。商品ページでは、長さの数字と、アジャスターで調節できる範囲を見てください。留め具やアジャスターが数字に入っているか分からなければ、販売元に確認しましょう。</p>
+
+  <h3 class="faq-q">Q. 「メッキ」と書かれたネックレスは、何を確かめればいいですか？</h3>
+  <p>どんな加工か、土台は何の素材か、ぬれてよいかの3つです。商品説明に無ければ、買う前に販売元へ聞いてください。</p>
+
+  <h3 class="faq-q">Q. 留め具やアジャスターの素材も確かめたほうがいいですか？</h3>
+  <p>はい。どちらも肌に触れることがあり、チェーンとは別の金属の場合があります。商品説明に素材名が見当たらないときは、買う前に販売元へ確認してください。</p>
+</section>
+
+      </article>
+    </div>
+  </div>
+
+  <div class="article-cta">
+    <p class="article-cta-lead">aliba（アリバ）のネックレスやピアスは、ジュエリーのトップページの一覧から探せます。</p>
+    <a class="btn-primary" href="../index.html">ジュエリーのトップページを見る</a>
+    <a class="article-cta-back" href="index.html">← コラム一覧に戻る</a>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-logo">aliba</div>
+    <div class="footer-links">
+      <a href="index.html">コラム一覧</a>
+      <a href="../index.html">ジュエリーTOP</a>
+      <a href="../index.html#terms-page">プライバシーポリシー</a>
+      <a href="https://www.instagram.com/aliba_official01/" target="_blank" rel="noopener noreferrer">Instagram</a>
+    </div>
+    <div class="footer-copyright">© 2024 aliba. All rights reserved.</div>
+  </div>
+</footer>
+
+</body>
+</html>
