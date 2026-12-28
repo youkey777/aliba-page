@@ -8,9 +8,15 @@
   </url>
   <url>
     <loc>https://www.aliba.online/jewelry/columns/index.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.aliba.online/jewelry/columns/mens-earrings-guide.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.aliba.online/jewelry/columns/surgical-steel-necklace-guide.html</loc>

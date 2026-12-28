@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<!-- GA4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-P3XDQHJBQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  var gaConfig = {};
+  try {
+    if (location.search.indexOf('internal=1') !== -1) localStorage.setItem('aliba_internal', '1');
+    if (location.search.indexOf('internal=0') !== -1) localStorage.removeItem('aliba_internal');
+    if (localStorage.getItem('aliba_internal') === '1') gaConfig.traffic_type = 'internal';
+  } catch (e) {}
+  gtag('config', 'G-P3XDQHJBQQ', gaConfig);
+  if (location.search.indexOf('internal=') !== -1) {
+    window.addEventListener('DOMContentLoaded', function () {
+      var box = document.createElement('div');
+      box.setAttribute('role', 'status');
+      box.style.cssText = 'position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999;padding:10px 16px;border-radius:8px;background:#222;color:#fff;font-size:14px;';
+      box.textContent = gaConfig.traffic_type === 'internal'
+        ? 'この端末は、アクセス数の集計から除外されます'
+        : '除外を解除しました。この端末のアクセスは集計に入ります';
+      document.body.appendChild(box);
+      setTimeout(function () { box.remove(); }, 8000);
+    });
+  }
+</script>
+<!-- amazon_click: Amazon リンクのクリック計測 -->
+<script>
+(function () {
+  var SITE = 'jewelry';
+  var HOST = /(^|\.)amazon\.co\.jp$|^amzn\.(to|asia)$|^a\.co$/i;
+  function clean(s) { return (s || '').replace(/\s+/g, ' ').trim().slice(0, 100); }
+  function asinOf(u) {
+    var m = u.pathname.match(/\/(?:dp|gp\/product|gp\/aw\/d|o\/ASIN|exec\/obidos\/ASIN)\/([A-Z0-9]{10})/i);
+    if (m) return m[1].toUpperCase();
+    var q = u.search.match(/[?&]asin=([A-Z0-9]{10})/i);
+    if (q) return q[1].toUpperCase();
+    return /\/stores\//.test(u.pathname) ? 'store' : '';
+  }
+  function nameOf(a) {
+    var sel = '[class*="name"],[class*="title"],h2,h3,h4';
+    var el = a.querySelector(sel), img = a.querySelector('img[alt]');
+    var t = clean(el && el.textContent) || clean(img && img.alt);
+    if (!t) {
+      var box = a.closest('article,li,[class*="card"],[class*="item"],[class*="product"]');
+      if (box) {
+        var bi = box.querySelector('img[alt]'), be = box.querySelector(sel);
+        t = clean(bi && bi.alt) || clean(be && be.textContent);
+      }
+    }
+    return t || clean(a.getAttribute('aria-label')) || clean(a.textContent);
+  }
+  function onClick(e) {
+    if (e.type === 'auxclick' && e.button !== 1) return;
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    var u;
+    try { u = new URL(a.href, location.href); } catch (x) { return; }
+    if (!HOST.test(u.hostname) || typeof gtag !== 'function') return;
+    gtag('event', 'amazon_click', {
+      asin: asinOf(u),
+      product_name: nameOf(a),
+      site: SITE,
+      page_path: location.pathname,
+      link_url: (u.origin + u.pathname).slice(0, 100),
+      transport_type: 'beacon'
+    });
+  }
+  document.addEventListener('click', onClick, true);
+  document.addEventListener('auxclick', onClick, true);
+})();
+</script>
+<!-- /GA4 -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="theme-color" content="#C2A578">
+<title>メンズピアスの選び方｜形・大きさ・片耳か両耳か・素材 | aliba（アリバ）ジュエリーコラム</title>
+<meta name="description" content="メンズピアスは、形・大きさ・片耳か両耳か・素材の4つを順に決めると選びやすくなります。はじめて選ぶときに服に合わせやすい形、商品ページの数字の見方、片耳用と両耳セットの見分け方を、aliba（アリバ）がまとめました。">
+<link rel="canonical" href="https://www.aliba.online/jewelry/columns/mens-earrings-guide.html">
+
+<!-- Favicon -->
+<link rel="icon" type="image/svg+xml" href="../favicon.svg?v=2">
+<link rel="icon" type="image/webp" href="../logo.webp?v=2">
+<link rel="apple-touch-icon" href="../logo.webp?v=2">
+
+<!-- OGP (Open Graph Protocol) -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="aliba jewelry">
+<meta property="og:title" content="メンズピアスの選び方｜形・大きさ・片耳か両耳か・素材 | aliba（アリバ）ジュエリーコラム">
+<meta property="og:description" content="メンズピアスは、形・大きさ・片耳か両耳か・素材の4つを順に決めると選びやすくなります。はじめて選ぶときに服に合わせやすい形、商品ページの数字の見方、片耳用と両耳セットの見分け方を、aliba（アリバ）がまとめました。">
+<meta property="og:url" content="https://www.aliba.online/jewelry/columns/mens-earrings-guide.html">
+<meta property="og:image" content="https://m.media-amazon.com/images/I/612p5XUMb2L._AC_SL1500_.jpg">
+<meta property="og:image:alt" content="aliba（アリバ）のシルバー925のメンズピアス。飾りのない角ばった細い輪が2つ並んでいる">
+<meta property="article:published_time" content="2026-12-28">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="メンズピアスの選び方｜形・大きさ・片耳か両耳か・素材 | aliba（アリバ）ジュエリーコラム">
+<meta name="twitter:description" content="メンズピアスは、形・大きさ・片耳か両耳か・素材の4つを順に決めると選びやすくなります。はじめて選ぶときに服に合わせやすい形、商品ページの数字の見方、片耳用と両耳セットの見分け方を、aliba（アリバ）がまとめました。">
+<meta name="twitter:image" content="https://m.media-amazon.com/images/I/612p5XUMb2L._AC_SL1500_.jpg">
+
+<!-- Structured Data - Article -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "@id": "https://www.aliba.online/jewelry/columns/mens-earrings-guide.html#article",
+  "headline": "メンズピアスの選び方｜形・大きさ・片耳か両耳か・素材",
+  "description": "メンズピアスは、形・大きさ・片耳か両耳か・素材の4つを順に決めると選びやすくなります。はじめて選ぶときに服に合わせやすい形、商品ページの数字の見方、片耳用と両耳セットの見分け方を、aliba（アリバ）がまとめました。",
+  "datePublished": "2026-12-28",
+  "dateModified": "2026-12-28",
+  "inLanguage": "ja",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.aliba.online/jewelry/columns/mens-earrings-guide.html"
+  },
+  "image": "https://m.media-amazon.com/images/I/612p5XUMb2L._AC_SL1500_.jpg",
+  "author": {
+    "@type": "Organization",
+    "name": "aliba",
+    "url": "https://www.aliba.online/jewelry/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "aliba",
+    "legalName": "合同会社aliba",
+    "url": "https://www.aliba.online/jewelry/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.aliba.online/jewelry/logo.webp"
+    }
+  }
+}
+</script>
+
+<!-- Structured Data - BreadcrumbList -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "aliba ジュエリー公式",
+      "item": "https://www.aliba.online/jewelry/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "コラム",
+      "item": "https://www.aliba.online/jewelry/columns/index.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "メンズピアスの選び方｜形・大きさ・片耳か両耳か・素材",
+      "item": "https://www.aliba.online/jewelry/columns/mens-earrings-guide.html"
+    }
+  ]
+}
+</script>
+
+<!-- Structured Data - FAQPage -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://www.aliba.online/jewelry/columns/mens-earrings-guide.html#faq",
+  "inLanguage": "ja",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "はじめてのメンズピアスは、どんな形がいいですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "迷ったら、飾りの少ない細めのフープから選んでみてください。シャツやジャケットにも普段着にも合わせやすい形です。ピアスの穴を開けたばかりの時期は、穴を開けた医療機関などの指示に従ってください。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "片耳用と両耳セットは、どこで見分けますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "商品名と商品説明で、「片耳」「両耳セット」「1個」「2個」などの表記を探します。写真に2個写っていても、2個入りとは限りません。書かれていなければ、買う前に販売元へ聞いてください。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "スーツに合うメンズピアスはありますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "細めで飾りのない、シルバー色やブラックのフープが合わせやすいでしょう。仕事で着けるときは、先に職場の決まりを確かめてください。"
+      }
+    }
+  ]
+}
+</script>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500;600&amp;family=Noto+Sans+JP:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg-light: #F8F5F2;
+    --bg-white: #ffffff;
+    --bg-section: #F9F9F9;
+    --fg-primary: #333333;
+    --fg-secondary: #4A4A4A;
+    --acc-gold: #C2A578;
+    --acc-gold-hover: #D4B689;
+    --line: #E6DFD6;
+    --border-light: #e5e5e5;
+    --font-serif: 'Noto Serif JP', serif;
+    --font-sans: 'Noto Sans JP', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 16px;
+}
+
+body {
+    font-family: var(--font-sans);
+    line-height: 1.75;
+    letter-spacing: 0.01em;
+    background: var(--bg-white);
+    color: var(--fg-primary);
+}
+
+.container {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Header */
+.site-header {
+    background: var(--bg-white);
+    border-bottom: 1px solid var(--line);
+}
+
+.site-header-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 18px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.site-header-logo {
+    font-family: var(--font-serif);
+    font-size: 26px;
+    font-weight: 300;
+    letter-spacing: 0.08em;
+    color: var(--fg-primary);
+    text-decoration: none;
+}
+
+.site-header-back {
+    font-size: 13px;
+    color: var(--acc-gold);
+    text-decoration: none;
+    border: 1px solid var(--acc-gold);
+    border-radius: 999px;
+    padding: 7px 18px;
+    transition: background 0.3s ease, color 0.3s ease;
+    white-space: nowrap;
+}
+
+.site-header-back:hover {
+    background: var(--acc-gold);
+    color: #fff;
+}
+
+/* Hero */
+.page-hero {
+    background: linear-gradient(135deg, #FAF8F6 0%, #F5F2EE 100%);
+    border-bottom: 1px solid var(--line);
+    text-align: center;
+    padding: 56px 20px 48px;
+}
+
+.hero-label {
+    font-size: 12px;
+    letter-spacing: 0.25em;
+    color: var(--acc-gold);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+}
+
+.page-title {
+    font-family: var(--font-serif);
+    font-size: 30px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    line-height: 1.5;
+    color: var(--fg-primary);
+    margin-bottom: 14px;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.article-date {
+    font-size: 13px;
+    color: var(--fg-secondary);
+}
+
+/* Article body */
+.article-wrap {
+    padding: 56px 0 40px;
+}
+
+.article-body {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.article-body section {
+    margin-bottom: 50px;
+}
+
+.article-body h2 {
+    font-family: var(--font-serif);
+    font-size: 24px;
+    font-weight: 500;
+    margin-bottom: 20px;
+    color: var(--fg-primary);
+    border-left: 4px solid var(--acc-gold);
+    padding-left: 16px;
+    line-height: 1.5;
+}
+
+.article-body h3 {
+    font-size: 20px;
+    font-weight: 600;
+    margin: 30px 0 16px;
+    color: var(--fg-primary);
+    line-height: 1.5;
+}
+
+.article-body h4 {
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: var(--acc-gold);
+}
+
+.article-body p {
+    line-height: 1.9;
+    color: var(--fg-secondary);
+    margin-bottom: 16px;
+}
+
+.article-body ul,
+.article-body ol {
+    padding-left: 24px;
+    line-height: 2;
+    color: var(--fg-secondary);
+    margin-bottom: 16px;
+}
+
+.article-body .box {
+    background: var(--bg-section);
+    padding: 24px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.article-body .box p:last-child,
+.article-body .box ul:last-child,
+.article-body .box ol:last-child {
+    margin-bottom: 0;
+}
+
+.article-body .box-highlight {
+    background: linear-gradient(135deg, #FAF8F6 0%, #F5F2EE 100%);
+    padding: 32px;
+    border-radius: 8px;
+    margin-bottom: 24px;
+}
+
+/* Comparison table (article-scoped) */
+.cmp-table-wrap {
+    overflow-x: auto;
+    margin-bottom: 20px;
+}
+
+.cmp-table {
+    width: 100%;
+    min-width: 640px;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.cmp-table th,
+.cmp-table td {
+    border: 1px solid var(--line);
+    padding: 12px 14px;
+    text-align: left;
+    vertical-align: top;
+    line-height: 1.7;
+    color: var(--fg-secondary);
+}
+
+.cmp-table thead th {
+    background: var(--acc-gold);
+    color: #fff;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.cmp-table tbody th {
+    background: var(--bg-section);
+    color: var(--fg-primary);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.cmp-table tbody tr:nth-child(even) td {
+    background: #FCFBFA;
+}
+
+.article-note {
+    font-size: 12.5px;
+    color: #8A8378;
+    line-height: 1.8;
+}
+
+.inline-link {
+    color: var(--acc-gold);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.inline-link:hover {
+    color: var(--acc-gold-hover);
+}
+
+/* CTA */
+.article-cta {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 40px 20px 88px;
+    text-align: center;
+}
+
+.article-cta-lead {
+    font-size: 15px;
+    color: var(--fg-secondary);
+    margin-bottom: 24px;
+}
+
+.btn-primary {
+    display: inline-block;
+    padding: 14px 44px;
+    background: var(--acc-gold);
+    color: #fff;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    transition: background 0.3s ease;
+}
+
+.btn-primary:hover {
+    background: var(--acc-gold-hover);
+}
+
+.article-cta-back {
+    display: block;
+    margin-top: 28px;
+    font-size: 14px;
+    color: var(--acc-gold);
+    text-decoration: none;
+}
+
+.article-cta-back:hover {
+    color: var(--acc-gold-hover);
+}
+
+/* Footer */
+.footer {
+    background: #0E0E10;
+    color: rgba(255, 255, 255, 0.85);
+    padding: 40px 20px 30px;
+    text-align: center;
+}
+
+.footer-logo {
+    font-family: var(--font-serif);
+    font-size: 24px;
+    font-weight: 300;
+    color: var(--acc-gold);
+    margin-bottom: 20px;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+}
+
+.footer-links a {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    transition: color 0.3s ease;
+    font-size: 14px;
+}
+
+.footer-links a:hover {
+    color: var(--acc-gold);
+}
+
+.footer-copyright {
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    .page-hero {
+        padding: 44px 20px 38px;
+    }
+
+    .page-title {
+        font-size: 23px;
+    }
+
+    .article-wrap {
+        padding: 40px 0 24px;
+    }
+}
+
+/* 文字として読む金色は濃くする（白地との明暗差 約6:1。飾りの線は元の金色のまま） */
+:root {
+    --acc-gold-text: #7A5F2E;
+    --acc-gold-text-hover: #6E5428;
+}
+
+.hero-label,
+.site-header-back,
+.inline-link,
+.article-cta-back,
+.article-body h4 {
+    color: var(--acc-gold-text);
+}
+
+.site-header-back {
+    border-color: var(--acc-gold-text);
+}
+
+.site-header-back:hover {
+    background: var(--acc-gold-text);
+    color: #fff;
+}
+
+.inline-link:hover,
+.article-cta-back:hover {
+    color: var(--acc-gold-text-hover);
+}
+
+.btn-primary {
+    background: var(--acc-gold-text);
+}
+
+.btn-primary:hover {
+    background: var(--acc-gold-text-hover);
+}
+
+.cmp-table thead th {
+    background: var(--acc-gold-text);
+}
+
+/* この記事の表は列が少ないので、スマホで横にはみ出さないようにする */
+.cmp-table {
+    min-width: 0;
+}
+
+.cmp-table tbody th {
+    white-space: normal;
+}
+
+.article-note {
+    font-size: 14px;
+    color: #5F5A52;
+}
+
+.article-body h3.faq-q {
+    font-size: 17px;
+    margin: 24px 0 10px;
+}
+
+.article-figure {
+    margin: 0 0 32px;
+}
+
+.article-figure img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    display: block;
+}
+
+.article-figure figcaption {
+    font-size: 13px;
+    color: #5F5A52;
+    margin-top: 6px;
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-header-logo" href="../index.html">aliba</a>
+    <a class="site-header-back" href="../index.html">ジュエリーTOPへ戻る</a>
+  </div>
+</header>
+
+<main>
+  <div class="page-hero">
+    <p class="hero-label">aliba Column</p>
+    <h1 class="page-title" style="word-break:auto-phrase;text-wrap:balance;">メンズピアスの選び方｜形・大きさ・片耳か両耳か・素材</h1>
+    <p class="article-date"><time datetime="2026-12-28">2026年12月28日</time></p>
+  </div>
+
+  <div class="article-wrap">
+    <div class="container">
+      <article class="article-body">
+<section>
+  <div class="box-highlight">
+    <p style="margin-bottom:0;">メンズピアスは、形・大きさ・片耳か両耳か・素材の4つを順に決めると選びやすくなります。はじめて選ぶときに迷ったら、飾りの少ない細めのフープ（輪の形のピアス）から見てみましょう。ジャケットにも普段着にも合わせやすい形です。ピアスの穴を開けたばかりの方は、穴を開けた医療機関などの指示を優先してください。</p>
+  </div>
+  <ul>
+    <li><strong>形</strong>：シンプルな輪か、飾りの付いた輪か、飾りだけが見えるスタッドか</li>
+    <li><strong>大きさ</strong>：フープは耳たぶの下にできるすき間、スタッドは飾りの大きさを見る</li>
+    <li><strong>片耳か両耳か</strong>：商品が1個入りか2個入りかも確かめる</li>
+    <li><strong>素材</strong>：見える部分だけでなく、ピアスの穴に通す部分まで見る</li>
+  </ul>
+</section>
+
+<section>
+  <h2>形は、服と、耳元をどれくらい目立たせたいかで選ぶ</h2>
+  <div class="cmp-table-wrap">
+    <table class="cmp-table">
+      <thead>
+        <tr>
+          <th>形</th>
+          <th>見え方</th>
+          <th>合う服・こんなとき</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>シンプルなフープ</th>
+          <td>耳たぶを1本の輪が囲む。細いほど控えめ</td>
+          <td>シャツやジャケット、無地の服</td>
+        </tr>
+        <tr>
+          <th>飾りの付いたフープ</th>
+          <td>小さな輪・石・模様などが目に入る</td>
+          <td>休日の服。耳元を目立たせたいとき</td>
+        </tr>
+        <tr>
+          <th>小粒のスタッド</th>
+          <td>まっすぐな軸を耳に通す形。耳たぶの正面に飾りだけが見える</td>
+          <td>輪の形より控えめにしたいとき</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:24px;justify-content:center;margin:24px 0;">
+    <figure style="margin:0;flex:1 1 220px;max-width:320px;text-align:center;">
+      <img src="https://m.media-amazon.com/images/I/612p5XUMb2L._AC_SL1500_.jpg" alt="aliba（アリバ）のシルバー925のメンズピアス。飾りのない角ばった細い輪が2つ並んでいる" width="1500" height="1427" loading="lazy" decoding="async" style="width:100%;height:260px;object-fit:contain;border-radius:8px;">
+      <figcaption style="font-size:0.85rem;color:#5F5A52;margin-top:8px;">シンプルなフープの例。飾りのない角ばった輪です（シルバー925・両耳セット）。</figcaption>
+    </figure>
+    <figure style="margin:0;flex:1 1 220px;max-width:320px;text-align:center;">
+      <img src="https://m.media-amazon.com/images/I/61qLDQBkJbL._AC_SL1500_.jpg" alt="aliba（アリバ）のサージカルステンレスのメンズピアス。ねじれたシルバー色の輪に、黒い小さな輪が何本も下がっている" width="948" height="1500" loading="lazy" decoding="async" style="width:100%;height:260px;object-fit:contain;border-radius:8px;">
+      <figcaption style="font-size:0.85rem;color:#5F5A52;margin-top:8px;">飾りの付いたフープの例。ねじれた輪に、黒い小さな輪が下がっています（サージカルステンレス・片耳）。</figcaption>
+    </figure>
+  </div>
+  <p>仕事で着けるときは、先に職場の決まりを確かめましょう。着けてよい職場なら、細めで飾りのないシルバー色やブラックのフープが、シャツやジャケットになじみやすいでしょう。</p>
+</section>
+
+<section>
+  <h2>大きさは、商品ページの数字で見る</h2>
+  <p>写真だけでは、耳に着けたときの大きさをつかみにくいものです。フープなら、次の数字を商品ページで探してください。</p>
+  <ul>
+    <li><strong>外側の直径</strong>：輪の中心を通って、外側の端から反対の端まで。大きいほど目立つ</li>
+    <li><strong>内側の直径</strong>：角ばった輪なら、内側の縦の長さを見る。この数字が、ピアスの穴から耳たぶの下の端までの長さより小さいと、耳たぶを挟むことがある。大きいほど、下にすき間ができる</li>
+    <li><strong>輪の幅</strong>：正面から見える線の太さ</li>
+    <li><strong>ピアスの穴に通す部分の太さ</strong>：今使っているピアスがあれば、太さを比べる</li>
+  </ul>
+  <p>数字だけで想像しにくいときは、外側の直径と同じ大きさの丸を紙に描いて切り抜き、鏡の前で耳に当ててみましょう。角ばった輪なら、外側の縦と横の長さで紙を切ります。</p>
+  <p>スタッドは、飾りの縦と横の大きさ、軸の長さと太さを見ます。</p>
+</section>
+
+<section>
+  <h2>片耳か両耳かを決めて、入っている個数を見る</h2>
+  <p>片耳だけでも両耳でも、好みで選んで構いません。片耳なら、少し飾りのある1個を主役にしてみましょう。両耳なら、同じシンプルな輪でそろえるとまとまりやすくなります。</p>
+  <p>買うときは、1個入りか2個入りかを先に確かめます。商品名や商品説明で、「片耳」「両耳セット」「1個」「2個」などの表記を探しましょう。写真に写っている数だけで決めないようにします。</p>
+</section>
+
+<section>
+  <h2>素材は、ピアスの穴に通す部分まで確かめる</h2>
+  <p>aliba（アリバ）のメンズピアスには、サージカルステンレスのものとシルバー925のものがあります。</p>
+  <ul>
+    <li><strong>サージカルステンレス</strong>：一般に水や汗に強く、さびにくい金属とされる。ふだんの手入れは、使ったあとに柔らかい布で拭くのが基本</li>
+    <li><strong>シルバー925</strong>：銀を92.5%含む素材。空気に触れて黒ずむことがある。まず商品の手入れ方法を確かめる。磨き布は、使えると書かれた部分だけに使う</li>
+  </ul>
+  <p>飾りや輪の素材名が書かれていても、ピアスの穴に通す部分や留め具が同じ素材とは限りません。部品ごとの素材名を探しましょう。</p>
+  <p>金属アレルギーが気になる方は、「<a class="inline-link" href="../column-surgical-steel-earrings.html">金属アレルギー対応ピアスの選び方</a>」で素材表記の見方を読んでから選んでください。肌に合うかどうかには個人差があります。</p>
+  <p>ピアスの穴を開けたばかりの方は、付け替える時期や着けるピアスについて、穴を開けた医療機関などの指示に従ってください。</p>
+</section>
+
+<section>
+  <h2>買う前の確認表</h2>
+  <div class="cmp-table-wrap">
+    <table class="cmp-table">
+      <thead>
+        <tr>
+          <th>項目</th>
+          <th>商品ページで探すもの</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>形</th>
+          <td>正面と横からの写真、飾りの有無</td>
+        </tr>
+        <tr>
+          <th>大きさ</th>
+          <td>丸いフープは外側と内側の直径。角ばったフープは外側の縦と横、内側の縦の長さ。スタッドは飾りの縦と横、軸の長さ。どの形も、ピアスの穴に通す部分の太さ</td>
+        </tr>
+        <tr>
+          <th>個数</th>
+          <td>「片耳」「両耳セット」「1個」「2個」などの表記</td>
+        </tr>
+        <tr>
+          <th>素材</th>
+          <td>輪・飾り・ピアスの穴に通す部分・留め具の素材名</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>数字や素材名が見当たらないときは、買う前に販売元へ聞いてください。aliba（アリバ）のメンズピアスは、一覧の商品カードを押すと Amazon の商品ページが開きます。</p>
+  <p><a class="inline-link" href="../index.html#mens-earrings-page">メンズピアスの一覧を見る</a></p>
+</section>
+
+<section>
+  <h2>よくある質問</h2>
+
+  <h3 class="faq-q">Q. はじめてのメンズピアスは、どんな形がいいですか？</h3>
+  <p>迷ったら、飾りの少ない細めのフープから選んでみてください。シャツやジャケットにも普段着にも合わせやすい形です。ピアスの穴を開けたばかりの時期は、穴を開けた医療機関などの指示に従ってください。</p>
+
+  <h3 class="faq-q">Q. 片耳用と両耳セットは、どこで見分けますか？</h3>
+  <p>商品名と商品説明で、「片耳」「両耳セット」「1個」「2個」などの表記を探します。写真に2個写っていても、2個入りとは限りません。書かれていなければ、買う前に販売元へ聞いてください。</p>
+
+  <h3 class="faq-q">Q. スーツに合うメンズピアスはありますか？</h3>
+  <p>細めで飾りのない、シルバー色やブラックのフープが合わせやすいでしょう。仕事で着けるときは、先に職場の決まりを確かめてください。</p>
+</section>
+
+      </article>
+    </div>
+  </div>
+
+  <div class="article-cta">
+    <p class="article-cta-lead">aliba（アリバ）のピアスやネックレスは、ジュエリーのトップページの一覧から探せます。</p>
+    <a class="btn-primary" href="../index.html">ジュエリーのトップページを見る</a>
+    <a class="article-cta-back" href="index.html">← コラム一覧に戻る</a>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-logo">aliba</div>
+    <div class="footer-links">
+      <a href="index.html">コラム一覧</a>
+      <a href="../index.html">ジュエリーTOP</a>
+      <a href="../index.html#terms-page">プライバシーポリシー</a>
+      <a href="https://www.instagram.com/aliba_official01/" target="_blank" rel="noopener noreferrer">Instagram</a>
+    </div>
+    <div class="footer-copyright">© 2024 aliba. All rights reserved.</div>
+  </div>
+</footer>
+
+</body>
+</html>
